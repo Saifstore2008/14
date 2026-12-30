@@ -40,30 +40,9 @@ body {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
-/* البانر الرئيسي يغطي الواجهة بالكامل مع تظليل خفيف لقراءة الأزرار */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-image:
-        linear-gradient(rgba(8, 8, 9, 0.58), rgba(8, 8, 9, 0.82)),
-        url("banner.jpg");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    pointer-events: none;
-}
-
-/* إبقاء المحتوى والأزرار فوق الخلفية */
-body > :not(script):not(style) {
-    position: relative;
-    z-index: 2;
-}
-
 h1 {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-weight: normal;
     letter-spacing: 0;
