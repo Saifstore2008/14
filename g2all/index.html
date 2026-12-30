@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>SAIF STORE </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAIF STORE</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,15 +14,19 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-    msgs.innerHTML = "لم يتم العثور على المحتوى! - امسح بيانات المتصفح ثم أعد تثبيت ملفات التخزين المؤقت.";
+    var msgsEl = document.getElementById("msgs");
+    if (msgsEl) {
+        msgsEl.innerHTML = "لم يتم العثور على المحتوى! - امسح بيانات المتصفح ثم أعد تثبيت ملفات التخزين المؤقت.";
+    }
 }
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "SAIF STORE ";
+        var msgsEl = document.getElementById("msgs");
+        if (msgsEl) msgsEl.innerHTML = "SAIF STORE";
     });
 } else {
-    if (window.applicationCache.status == '0') {
+    if (window.applicationCache && window.applicationCache.status == '0') {
         if (fwNum == 5.05 || fwNum == 5.07) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -30,7 +35,10 @@ if (!isPS4) {
             window.location.replace("cachewobkot.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                var msgsEl = document.getElementById("msgs");
+                if (msgsEl) {
+                    msgsEl.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                }
             });
         }
     } else {
@@ -39,21 +47,19 @@ if (!isPS4) {
             script.src = "505/exploit.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
             var script = document.createElement('script');
             script.type = 'module';
             script.src = "700/alert.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             var script = document.createElement('script');
             script.src = "wobkot/main.js";
             script.onerror = onScriptError;
             script.onload = function () {
                 setTimeout(function () {
-                    main();
+                    if (typeof main === "function") main();
                 }, 100);
             };
             document.head.appendChild(script);
@@ -64,9 +70,6 @@ if (!isPS4) {
 <h1>SAIF STORE</h1>
 
 <br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
-<h1 style="margin-top: 43px;"></h1>
-<script>
-</script>
+<h1 id="msgs" style="font-size: 30px; margin-top: 48px; margin-bottom: 40px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
 </body>
 </html>
