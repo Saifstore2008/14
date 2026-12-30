@@ -36,7 +36,7 @@ body {
     background-position: center top;
     background-repeat: no-repeat;
     transform: translateZ(0);
-    color: #ffffff;
+    color: white;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
@@ -47,7 +47,7 @@ h1 {
     font-weight: normal;
     letter-spacing: 0;
     font-size: 25px;
-    color: #ffffff;
+    color: white;
 }
 
 a {
@@ -75,7 +75,7 @@ hr {
     z-index: -1;
     pointer-events: none;
     background:
-        url("GoldHEN.svg") center / contain no-repeat,
+        url("GoldHEN.svg") center no-repeat,
         radial-gradient(circle closest-side,
             rgba(108, 23, 42, 1.000) 0%,
             rgba(108, 23, 42, 0.968) 10%,
